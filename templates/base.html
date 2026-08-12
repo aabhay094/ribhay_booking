@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}RiBhay | Book an Appointment{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="{% url 'home' %}" class="logo-link">
+                <img src="/media/developers/Ribhay (1).png" alt="RiBhay Logo" style="max-height: 70px; width: 100px;">
+        </a>
+        <nav class="nav">
+            <a href="{% url 'home' %}" class="nav-link">Home</a>
+            <a href="{% url 'developers' %}" class="nav-link">Developers</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    {% if messages %}
+        <div class="container">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p class="circuit-line"></p>
+        <p>&copy; {% now "Y" %} RiBhay &mdash; Built &amp; maintained by <strong>Abhay</strong> &amp; <strong>Riya</strong></p>
+        <p class="footer-sub">Web Development &bull; Appointment Booking Portal</p>
+    </div>
+</footer>
+
+</body>
+</html>

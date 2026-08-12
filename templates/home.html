@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}RiBhay | Book Your Project Appointment{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <p class="eyebrow">// RiBhay Web Development</p>
+        <h1>Let's build your website</h1>
+        <p class="hero-sub">Share your project idea, we handle everything from design to deployment.</p>
+    </div>
+</section>
+
+<section class="form-section">
+    <div class="container form-card">
+        <h2 class="section-title">Appointment Form</h2>
+        <form method="POST" novalidate>
+            {% csrf_token %}
+            <div class="field">
+                <label for="{{ form.name.id_for_label }}">Full Name</label>
+                {{ form.name }}
+                {{ form.name.errors }}
+            </div>
+            <div class="field">
+                <label for="{{ form.email.id_for_label }}">Gmail / Email</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+            <div class="field">
+                <label for="{{ form.phone.id_for_label }}">Phone Number</label>
+                {{ form.phone }}
+                {{ form.phone.errors }}
+            </div>
+            <div class="field">
+                <label for="{{ form.project_type.id_for_label }}">What type of site do you need?</label>
+                {{ form.project_type }}
+                {{ form.project_type.errors }}
+            </div>
+            <div class="field">
+                <label for="{{ form.message.id_for_label }}">Extra Details</label>
+                {{ form.message }}
+                {{ form.message.errors }}
+            </div>
+            <button type="submit" class="btn-submit">Book Appointment</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

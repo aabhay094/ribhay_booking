@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}RiBhay | Developers{% endblock %}
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="eyebrow">// The Team</p>
+        <h1>Developers</h1>
+        <p class="hero-sub">The developers behind RiBhay.</p>
+    </div>
+</section>
+
+<section class="dev-section">
+    <div class="container dev-grid">
+        {% for dev in developers %}
+        <div class="dev-card">
+            {% if dev.photo %}
+                <img src="{{ dev.photo.url }}" alt="{{ dev.name }}" class="dev-photo">
+            {% else %}
+                <div class="dev-photo dev-placeholder">{{ dev.name|slice:":1" }}</div>
+            {% endif %}
+            <h3>{{ dev.name }}</h3>
+            <p class="dev-role">{{ dev.role }}</p>
+            {% if dev.bio %}<p class="dev-bio">{{ dev.bio }}</p>{% endif %}
+            <div class="dev-links">
+                {% if dev.email %}<a href="mailto:{{ dev.email }}">Email</a>{% endif %}
+                {% if dev.github %}<a href="{{ dev.github }}" target="_blank">GitHub</a>{% endif %}
+                {% if dev.linkedin %}<a href="{{ dev.linkedin }}" target="_blank">LinkedIn</a>{% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p class="empty-note">No developer has been added yet. Add one in the "Developers" section via tha Django admin.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

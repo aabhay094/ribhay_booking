@@ -1,0 +1,136 @@
+/* ============================================================
+   EDIT GUIDE: Colors yaha top pe :root variables me hain.
+   Bas inhe change karo, poori site ka color theme badal jayega.
+   ============================================================ */
+:root {
+    --bg: #0a0e14;
+    --bg-panel: #101722;
+    --border: #1e2a3a;
+    --cyan: #00d9ff;
+    --amber: #ffb000;
+    --text: #cdd9e5;
+    --text-dim: #6b7d92;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color:hsl(210, 53%, 12%) ;
+    background-image:
+        linear-gradient(rgba(21, 107, 122, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,217,255,0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--text);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+.site-header {
+    border-bottom: 1px solid var(--border);
+    background: hsla(216, 91%, 17%, 0.902);
+    position: sticky; top: 0; z-index: 10;
+}
+.header-inner { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; }
+.logo { font-family: 'Courier New', monospace; font-size: 1.4rem; font-weight: bold; color: var(--text); text-decoration: none; }
+.logo-bracket { color: var(--cyan); }
+.nav-link { color: var(--text-dim); text-decoration: none; margin-left: 24px; font-size: 0.95rem; transition: color .2s; }
+.nav-link:hover { color: var(--cyan); }
+
+/* Hero / Page header */
+.hero, .page-header { padding: 60px 0 30px; text-align: center; }
+.eyebrow { color: var(--amber); font-family: 'Courier New', monospace; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 10px; }
+.hero h1, .page-header h1 { font-size: 2.1rem; color: #fff; margin-bottom: 10px; }
+.hero-sub { color: var(--text-dim); max-width: 480px; margin: 0 auto; }
+
+/* Form */
+.form-section { padding: 20px 0 60px; }
+.form-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 30px;
+    max-width: 520px;
+}
+.section-title { color: var(--cyan); font-family: 'Courier New', monospace; margin-bottom: 20px; font-size: 1.1rem; }
+.field { margin-bottom: 18px; }
+.field label { display: block; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 6px; }
+.field input, .field select, .field textarea, .form-control {
+    width: 100%;
+    background: hsl(217, 62%, 8%);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    padding: 10px 12px;
+    font-size: 0.95rem;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--cyan);
+}
+.field ul { color: #ff6b6b; font-size: 0.8rem; margin-top: 4px; list-style: none; }
+
+.btn-submit {
+    display: inline-block;
+    background: var(--cyan);
+    color: #001018;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity .2s;
+}
+.btn-submit:hover { opacity: 0.85; }
+.btn-outline { background: transparent; border: 1px solid var(--cyan); color: var(--cyan); margin-top: 20px; }
+
+/* Alerts */
+.alert { padding: 12px 16px; border-radius: 6px; margin: 20px 0 0; font-size: 0.9rem; }
+.alert-error { background: rgba(255,60,60,0.1); border: 1px solid #ff6b6b; color: #ff9b9b; }
+
+/* Developers grid */
+.dev-section { padding: 20px 0 60px; }
+.dev-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 640px) { .dev-grid { grid-template-columns: 1fr 1fr; } }
+.dev-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+}
+.dev-photo { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; margin: 0 auto 14px; border: 2px solid var(--cyan); }
+.dev-placeholder {
+    display: flex; align-items: center; justify-content: center;
+    background: #0d1420; color: var(--cyan); font-size: 1.8rem; font-weight: bold;
+}
+.dev-card h3 { color: #fff; font-size: 1.1rem; }
+.dev-role { color: var(--amber); font-size: 0.85rem; margin: 4px 0 10px; }
+.dev-bio { color: var(--text-dim); font-size: 0.88rem; margin-bottom: 12px; }
+.dev-links a { color: var(--cyan); text-decoration: none; font-size: 0.85rem; margin: 0 6px; }
+.empty-note { color: var(--text-dim); text-align: center; grid-column: 1 / -1; }
+
+/* Success page */
+.success-section { padding: 80px 0; text-align: center; }
+.success-card { max-width: 420px; margin: 0 auto; }
+.success-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(0,217,255,0.1); color: var(--cyan);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; margin: 0 auto 20px; border: 1px solid var(--cyan);
+}
+.success-card h1 { color: #fff; margin-bottom: 10px; }
+.success-card p { color: var(--text-dim); }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--border); padding: 24px 0; margin-top: auto; }
+.footer-inner { text-align: center; color: var(--text-dim); font-size: 0.85rem; }
+.footer-inner strong { color: var(--cyan); }
+.footer-sub { margin-top: 4px; font-size: 0.75rem; }
+.circuit-line { height: 1px; background: linear-gradient(90deg, transparent, var(--cyan), transparent); margin-bottom: 16px; }
